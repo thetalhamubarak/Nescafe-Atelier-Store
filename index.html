@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NESCAFÉ Atelier | Premium Coffee Boutique</title>
+  <meta name="description" content="A front-end design demo of a premium NESCAFÉ storefront concept, featuring an interactive coffee matchmaker quiz and a simulated checkout flow. Portfolio project — no real transactions occur.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@0.400.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header id="header" class="glass-panel">
+    <div class="container navbar">
+      <a href="#hero" class="logo">
+        <i data-lucide="coffee"></i>
+        <span>NESCAFÉ<span class="logo-accent">Atelier</span></span>
+      </a>
+      
+      <nav>
+        <ul>
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#catalog" class="nav-link">Shop</a></li>
+          <li><a href="#reviews" class="nav-link">Reviews</a></li>
+          <li><a href="#" id="quiz-nav-link" class="nav-link">Matchmaker Quiz</a></li>
+        </ul>
+      </nav>
+      
+      <div class="nav-actions">
+        <button class="cart-trigger btn-icon" id="cart-btn" aria-label="Shopping Cart">
+          <i data-lucide="shopping-cart"></i>
+          <span class="cart-count" id="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>Indulge in the <br><span class="gradient-text-gold">Art of Coffee</span></h1>
+        <p>Discover the complete NESCAFÉ collection. Exquisitely crafted, from everyday bold classics to premium golden roasts, convenient single-serve pods, and refreshing chilled cold brews.</p>
+        <div class="hero-buttons">
+          <a href="#catalog" class="btn btn-primary">Browse Shop</a>
+          <button id="hero-quiz-btn" class="btn btn-secondary">
+            <i data-lucide="sparkles"></i> Find Your Blend
+          </button>
+        </div>
+      </div>
+      <div class="hero-image-wrapper">
+        <div class="hero-image-glow"></div>
+        <img src="assets/hero-coffee.jpg" alt="Premium NESCAFÉ Espresso Art" class="hero-image" id="hero-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <section id="catalog" class="catalog-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>The NESCAFÉ Collection</h2>
+        <p>Filter by your favorite ranges, search for specific blends, or sort to find the perfect strength profile.</p>
+      </div>
+
+      <div class="catalog-controls">
+        <!-- Category Pills -->
+        <div class="category-filters" id="category-filters">
+          <button class="filter-btn active" data-category="all">All Blends</button>
+          <button class="filter-btn" data-category="Classic">Classic & Clásico</button>
+          <button class="filter-btn" data-category="Gold">Gold Reserve</button>
+          <button class="filter-btn" data-category="Taster's Choice">Taster's Choice</button>
+          <button class="filter-btn" data-category="Dolce Gusto">Dolce Gusto Pods</button>
+          <button class="filter-btn" data-category="Azera">Azera Barista</button>
+          <button class="filter-btn" data-category="3-in-1">Sweet & Creamy</button>
+          <button class="filter-btn" data-category="Ready-To-Drink">Ready to Drink</button>
+        </div>
+
+        <!-- Search and Sort -->
+        <div class="catalog-search-sort">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="search-input" placeholder="Search Classic, Gold, Espresso...">
+          </div>
+          
+          <div class="sort-box">
+            <label for="sort-select">Sort by:</label>
+            <select id="sort-select">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="intensity-desc">Intensity: High to Low</option>
+              <option value="rating-desc">Customer Rating</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="product-grid" id="product-grid">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section id="reviews" class="reviews-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>What Coffee Lovers Say</h2>
+        <p>Discover real reviews from coffee connoisseurs about our premium Nescafe selections.</p>
+      </div>
+
+      <div class="reviews-carousel glass-panel" id="reviews-carousel">
+        <!-- Slide 1 -->
+        <div class="review-slide active" data-slide="0">
+          <div class="stars" style="justify-content: center; margin-bottom: 16px;">
+            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+          </div>
+          <p class="review-quote">"NESCAFÉ Gold Blend has completely redefined instant coffee for me. It is incredibly smooth, has zero bitter aftertaste, and the freeze-dried aroma makes morning brews feel like a cafe experience."</p>
+          <h4 class="review-author">Sarah Jenkins</h4>
+          <span class="review-product-tag">Purchased NESCAFÉ Gold Blend</span>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="review-slide" data-slide="1">
+          <div class="stars" style="justify-content: center; margin-bottom: 16px;">
+            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+          </div>
+          <p class="review-quote">"The Dolce Gusto Cappuccino Pods are spectacular! The milk foam is so thick and sweet, layering perfectly above the espresso. My guests can't believe it came from a single-serve machine."</p>
+          <h4 class="review-author">Marcus Vance</h4>
+          <span class="review-product-tag">Purchased Dolce Gusto Cappuccino Pods</span>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="review-slide" data-slide="2">
+          <div class="stars" style="justify-content: center; margin-bottom: 16px;">
+            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+          </div>
+          <p class="review-quote">"Azera Americano gives me that deep, rich, barista crema flavor in seconds. Perfect for busy work days. Highly recommend to anyone who wants high-quality espresso taste without the hassle."</p>
+          <h4 class="review-author">Elena Rostova</h4>
+          <span class="review-product-tag">Purchased NESCAFÉ Azera Americano</span>
+        </div>
+
+        <div class="reviews-nav">
+          <button class="reviews-nav-btn" id="prev-review-btn" aria-label="Previous Review">
+            <i data-lucide="arrow-left"></i>
+          </button>
+          <button class="reviews-nav-btn" id="next-review-btn" aria-label="Next Review">
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sliding Cart Drawer -->
+  <div class="cart-drawer-backdrop" id="cart-backdrop">
+    <div class="cart-drawer glass-panel">
+      <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button class="close-cart-btn" id="close-cart-btn" aria-label="Close Cart">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="cart-items" id="cart-items-container">
+        <!-- Injected via JavaScript (or empty cart placeholder) -->
+      </div>
+
+      <div class="cart-footer">
+        <!-- Promo Code Input -->
+        <div class="promo-section" id="promo-input-group">
+          <input type="text" id="promo-input" placeholder="Promo code (e.g. NESCAFE15)">
+          <button class="btn btn-secondary" id="apply-promo-btn" style="padding: 10px 16px; font-size: 0.9rem;">Apply</button>
+        </div>
+        <div class="promo-applied-badge" id="promo-badge">
+          <span>Code <strong id="promo-code-name"></strong> applied (15% Off)</span>
+          <button class="promo-remove-btn" id="remove-promo-btn">Remove</button>
+        </div>
+
+        <!-- Summary -->
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">$0.00</span>
+          </div>
+          <div class="summary-row" id="discount-row" style="display: none; color: var(--success);">
+            <span>Discount (15%)</span>
+            <span id="cart-discount">-$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Estimated Shipping</span>
+            <span id="cart-shipping">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Estimated Tax (8%)</span>
+            <span id="cart-tax">$0.00</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span id="cart-total">$0.00</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="checkout-btn" style="width: 100%; height: 50px;">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal Overlay -->
+  <div class="modal-overlay" id="product-detail-modal">
+    <div class="modal-wrapper glass-panel">
+      <button class="close-modal-btn" id="close-detail-modal-btn" aria-label="Close Modal">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="product-detail" id="product-detail-content">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Coffee Finder Quiz Modal Overlay -->
+  <div class="modal-overlay" id="quiz-modal">
+    <div class="modal-wrapper glass-panel" style="max-width: 650px;">
+      <button class="close-modal-btn" id="close-quiz-btn" aria-label="Close Quiz">
+        <i data-lucide="x"></i>
+      </button>
+      
+      <div class="quiz-container">
+        <div class="quiz-header">
+          <h3>Coffee Matchmaker</h3>
+          <p>Answer 3 quick questions and find your perfect NESCAFÉ signature blend.</p>
+        </div>
+
+        <div class="quiz-progress-bar-container">
+          <div class="quiz-progress-bar" id="quiz-progress"></div>
+        </div>
+
+        <!-- Step 1: Brew Style -->
+        <div class="quiz-step active" data-step="1">
+          <div class="quiz-question">How do you prefer to brew your coffee?</div>
+          <div class="quiz-options">
+            <div class="quiz-option-card" data-answer="instant">
+              <div class="quiz-option-icon"><i data-lucide="coffee"></i></div>
+              <div class="quiz-option-text">
+                <h4>Instant Coffee</h4>
+                <p>Quick, classic freeze-dried crystals or microground powders.</p>
+              </div>
+            </div>
+            <div class="quiz-option-card" data-answer="pods">
+              <div class="quiz-option-icon"><i data-lucide="disc"></i></div>
+              <div class="quiz-option-text">
+                <h4>Coffee Capsules / Pods</h4>
+                <p>Barista quality espresso, cappuccinos & lattes via capsule machines.</p>
+              </div>
+            </div>
+            <div class="quiz-option-card" data-answer="rtd">
+              <div class="quiz-option-icon"><i data-lucide="pocket"></i></div>
+              <div class="quiz-option-text">
+                <h4>Chilled Cans / Ready to Drink</h4>
+                <p>Pop-and-go iced coffees, lattes, and refreshing cold brews.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Strength -->
+        <div class="quiz-step" data-step="2">
+          <div class="quiz-question">What strength or roast profile do you enjoy?</div>
+          <div class="quiz-options">
+            <div class="quiz-option-card" data-answer="light">
+              <div class="quiz-option-icon"><i data-lucide="sun"></i></div>
+              <div class="quiz-option-text">
+                <h4>Mild & Fruity (Light Roast)</h4>
+                <p>Bright, delicate aromas, citrusy/floral notes with light body.</p>
+              </div>
+            </div>
+            <div class="quiz-option-card" data-answer="medium">
+              <div class="quiz-option-icon"><i data-lucide="gauge"></i></div>
+              <div class="quiz-option-text">
+                <h4>Smooth & Balanced (Medium Roast)</h4>
+                <p>Classic rounded profile, golden rich aroma, low bitterness.</p>
+              </div>
+            </div>
+            <div class="quiz-option-card" data-answer="dark">
+              <div class="quiz-option-icon"><i data-lucide="moon"></i></div>
+              <div class="quiz-option-text">
+                <h4>Dark & Bold (Dark Roast)</h4>
+                <p>Deep, smoky undertones, dark cocoa notes, powerful energy.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Sweetness / Milk -->
+        <div class="quiz-step" data-step="3">
+          <div class="quiz-question">How do you take your cup?</div>
+          <div class="quiz-options">
+            <div class="quiz-option-card" data-answer="black">
+              <div class="quiz-option-icon"><i data-lucide="cup-soda"></i></div>
+              <div class="quiz-option-text">
+                <h4>Pure & Black</h4>
+                <p>Appreciate the unadulterated complexity of roasted beans.</p>
+              </div>
+            </div>
+            <div class="quiz-option-card" data-answer="milky">
+              <div class="quiz-option-icon"><i data-lucide="milk"></i></div>
+              <div class="quiz-option-text">
+                <h4>Milky & Creamy</h4>
+                <p>Smooth, layered lattes or cappuccinos with rich velvety texture.</p>
+              </div>
+            </div>
+            <div class="quiz-option-card" data-answer="sweet">
+              <div class="quiz-option-icon"><i data-lucide="candy"></i></div>
+              <div class="quiz-option-text">
+                <h4>Sweet & Convenient</h4>
+                <p>Balanced sweetness, creaminess, and coffee mixed in a single step.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result Container -->
+        <div class="quiz-result-container" id="quiz-result">
+          <div class="stars" style="justify-content: center; margin-bottom: 12px; color: var(--accent-gold);">
+            <i data-lucide="sparkles"></i>
+          </div>
+          <h3>Your Perfect Match</h3>
+          <p>Based on your tasting preferences, we recommend these delicious blends:</p>
+          
+          <div class="quiz-result-grid" id="quiz-result-grid">
+            <!-- Injected via JavaScript -->
+          </div>
+
+          <div style="display: flex; gap: 16px; justify-content: center;">
+            <button class="btn btn-secondary" id="restart-quiz-btn">Take Quiz Again</button>
+            <button class="btn btn-primary" id="view-matches-btn">Close & Shop</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Wizard Modal Overlay -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-wrapper glass-panel" style="max-width: 750px;">
+      <button class="close-modal-btn" id="close-checkout-btn" aria-label="Close Checkout">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="checkout-container">
+        <!-- Step Indicators -->
+        <div class="checkout-steps">
+          <div class="checkout-progress-line" id="checkout-progress"></div>
+          
+          <div class="checkout-step-indicator active" data-checkout-step="1">
+            <div class="step-number">1</div>
+            <div class="step-label">Shipping</div>
+          </div>
+          <div class="checkout-step-indicator" data-checkout-step="2">
+            <div class="step-number">2</div>
+            <div class="step-label">Payment</div>
+          </div>
+          <div class="checkout-step-indicator" data-checkout-step="3">
+            <div class="step-number">3</div>
+            <div class="step-label">Order Success</div>
+          </div>
+        </div>
+
+        <!-- Step 1: Shipping Form -->
+        <div class="checkout-step-content active" data-checkout-step-content="1">
+          <h3 style="margin-bottom: 6px;">Delivery Address</h3>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0 0 18px;">
+            This is a portfolio demo checkout. No orders are placed and no information you enter is saved or sent anywhere.
+          </p>
+          <form id="shipping-form" class="checkout-form-grid" onsubmit="event.preventDefault();">
+            <div class="form-group">
+              <label for="ship-name">Full Name *</label>
+              <input type="text" id="ship-name" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label for="ship-email">Email Address *</label>
+              <input type="email" id="ship-email" required placeholder="john.doe@example.com">
+            </div>
+            <div class="form-group full-width">
+              <label for="ship-address">Street Address *</label>
+              <input type="text" id="ship-address" required placeholder="123 Coffee Lane, Apt 4B">
+            </div>
+            <div class="form-group">
+              <label for="ship-city">City *</label>
+              <input type="text" id="ship-city" required placeholder="Seattle">
+            </div>
+            <div class="form-group">
+              <label for="ship-zip">Zip / Postal Code *</label>
+              <input type="text" id="ship-zip" required placeholder="98101">
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 2: Payment Details (with interactive card) -->
+        <div class="checkout-step-content" data-checkout-step-content="2">
+          <h3 style="margin-bottom: 8px;">Secure Payment</h3>
+          <div class="demo-notice" role="note" style="display:flex; align-items:flex-start; gap:10px; background: rgba(217,119,6,0.12); border: 1px solid var(--accent-gold, #d97706); border-radius: 10px; padding: 12px 14px; margin-bottom: 20px;">
+            <i data-lucide="shield-alert" style="flex-shrink:0; width:18px; height:18px; color: var(--accent-gold, #d97706); margin-top:2px;"></i>
+            <p style="font-size: 0.82rem; line-height: 1.45; color: var(--text-muted); margin:0;">
+              <strong style="color: var(--text-primary, inherit);">Demo checkout — no real payment is processed.</strong>
+              This form is a static front-end mockup with no backend or payment gateway connected. Nothing you type here is transmitted, stored, or submitted anywhere. Please do not enter real card numbers, CVV, or personal financial details.
+            </p>
+          </div>
+          <div class="payment-wrapper">
+            <!-- Flipping Credit Card Graphic -->
+            <div class="payment-card-scene">
+              <div class="payment-card-inner" id="credit-card-view">
+                <!-- Front Side -->
+                <div class="payment-card-front">
+                  <div class="card-logo">
+                    <span>NESCAFÉ Pay</span>
+                    <i data-lucide="contactless"></i>
+                  </div>
+                  <div class="card-chip"></div>
+                  <div class="card-number-display" id="card-num-view">•••• •••• •••• ••••</div>
+                  <div class="card-holder-exp">
+                    <div>
+                      <div class="card-label">Cardholder</div>
+                      <div class="card-value" id="card-holder-view">CARDHOLDER NAME</div>
+                    </div>
+                    <div>
+                      <div class="card-label">Expires</div>
+                      <div class="card-value" id="card-exp-view">MM/YY</div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Back Side -->
+                <div class="payment-card-back">
+                  <div class="card-black-stripe"></div>
+                  <div class="card-signature-cvv">
+                    <div class="card-label">Security Code</div>
+                    <div class="card-cvv-stripe" id="card-cvv-view">•••</div>
+                  </div>
+                  <div style="padding: 0 24px; font-size: 0.6rem; color: var(--text-muted); text-align: center;">
+                    Visual mockup only — not a real payment card. No data entered is stored or transmitted.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Fields -->
+            <form id="payment-form" style="display: flex; flex-direction: column; gap: 16px;" onsubmit="event.preventDefault();">
+              <div class="form-group">
+                <label for="pay-name">Cardholder Name *</label>
+                <input type="text" id="pay-name" required placeholder="JOHN DOE">
+              </div>
+              <div class="form-group">
+                <label for="pay-num">Card Number *</label>
+                <input type="text" id="pay-num" required maxlength="19" placeholder="4111 2222 3333 4444">
+              </div>
+              <div class="checkout-form-grid" style="gap: 16px;">
+                <div class="form-group">
+                  <label for="pay-exp">Expiry (MM/YY) *</label>
+                  <input type="text" id="pay-exp" required maxlength="5" placeholder="12/28">
+                </div>
+                <div class="form-group">
+                  <label for="pay-cvv">CVV *</label>
+                  <input type="password" id="pay-cvv" required maxlength="3" placeholder="123">
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Step 3: Success Confirmation & Steam/Drip animation -->
+        <div class="checkout-step-content" data-checkout-step-content="3">
+          <div class="success-screen">
+            <div class="coffee-machine-animation">
+              <!-- Inline SVG Coffee Brewer for animated drip and steam -->
+              <svg class="machine-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <!-- Brewer Body -->
+                <path d="M25,85 L75,85 L75,80 L25,80 Z" fill="#2d2d35" />
+                <path d="M30,80 L35,80 L35,30 L30,30 Z" fill="#4d4d55" />
+                <path d="M30,35 L70,35 L70,25 L30,25 Z" fill="#2d2d35" />
+                <path d="M50,25 C50,20 65,20 65,25 Z" fill="#d97706" />
+                <!-- Filter Nozzle -->
+                <path d="M52,35 L58,35 L57,42 L53,42 Z" fill="#1d1d22" />
+                <!-- Steaming Lines -->
+                <path class="liquid-steam" d="M53,48 Q55,44 53,40 M57,48 Q59,44 57,40" stroke="#d97706" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                <!-- Coffee Drip -->
+                <ellipse class="drip-drop" cx="55" cy="46" rx="2" ry="3.5" fill="#5c3a21" />
+                <!-- Coffee Cup -->
+                <path d="M45,60 L65,60 C65,72 45,72 45,60 Z" fill="#f3f4f6" />
+                <!-- Cup Handle -->
+                <path d="M64,63 C69,63 69,68 64,68" stroke="#f3f4f6" stroke-width="2" fill="none" />
+                <!-- Coffee liquid level in cup -->
+                <path d="M46.5,63 C50,65 60,65 63.5,63 C63.5,63 61.5,69 48.5,69 Z" fill="#5c3a21" />
+              </svg>
+            </div>
+            
+            <h3>Order Confirmed!</h3>
+            <p>Your aromatic NESCAFÉ blends are being freshly prepared and packed. Your order ID is <strong id="success-order-id">#NS-82019</strong>.</p>
+            
+            <!-- receipt -->
+            <div class="receipt-box">
+              <div class="receipt-header">
+                <span id="receipt-date">June 1, 2026</span>
+                <span id="receipt-id">#NS-82019</span>
+              </div>
+              <div class="receipt-items" id="receipt-items-rows">
+                <!-- Injected via JavaScript -->
+              </div>
+              <div class="receipt-total-row">
+                <span>Amount Paid</span>
+                <span id="receipt-total-paid">$0.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkout Navigation Buttons -->
+        <div class="checkout-navigation">
+          <button class="btn btn-secondary" id="checkout-back-btn">Back</button>
+          <button class="btn btn-primary" id="checkout-next-btn">Continue to Payment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="logo" style="margin-bottom: 8px;">
+          <i data-lucide="coffee"></i>
+          <span>NESCAFÉ<span class="logo-accent">Atelier</span></span>
+        </a>
+        <p>A demonstration of modern web craftsmanship, featuring premium freeze-dried, microground, and capsule espresso blends by NESCAFÉ.</p>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Ranges</h4>
+        <ul>
+          <li><a href="#catalog">NESCAFÉ Gold</a></li>
+          <li><a href="#catalog">NESCAFÉ Classic</a></li>
+          <li><a href="#catalog">NESCAFÉ Taster's Choice</a></li>
+          <li><a href="#catalog">NESCAFÉ Dolce Gusto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#catalog">Shop Catalog</a></li>
+          <li><a href="#reviews">Customer Reviews</a></li>
+          <li><a href="#" id="footer-quiz-link">Coffee Quiz</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Crafted For</h4>
+        <ul>
+          <li><p style="font-size: 0.9rem; line-height: 1.4;">Design Evaluation & Technical Demonstration</p></li>
+          <li><p style="font-size: 0.9rem; line-height: 1.4; color: var(--accent-gold-hover);">100% Mockup Storefront</p></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 NESCAFÉ Atelier Storefront. All rights reserved. Built for pair-programming demonstration.</p>
+      <p>All brand names and logos of NESCAFÉ are trademarks of Nestlé S.A.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts Loading -->
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
